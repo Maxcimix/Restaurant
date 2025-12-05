@@ -1,0 +1,18 @@
+# server/Dockerfile.dev
+FROM node:20-alpine
+
+WORKDIR /app
+
+# copia solo package*.json primero para aprovechar cache (instalación)
+COPY package*.json ./
+
+# instala todas (incluyendo devDependencies)
+RUN npm install
+
+# copia todo (en dev montaremos el volumen para ver cambios en tiempo real)
+COPY . .
+
+EXPOSE 3001
+
+# comando de desarrollo (hot reload con ts-node-dev)
+CMD ["npm", "run", "dev"]
